@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\PageContent;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -52,8 +51,16 @@ class HomePageController extends Controller
             'image' => 'required|image|mimes:jpeg,jpg,png,webp|max:5120',
         ]);
 
-        $path = $request->file('image')->store('page-images', 'public');
-        $url  = Storage::url($path);
+        $file     = $request->file('image');
+        $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $file->getClientOriginalName());
+        $dir      = public_path('images/page-images');
+
+        if (! is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+
+        $file->move($dir, $filename);
+        $url = '/images/page-images/' . $filename;
 
         return response()->json(['url' => $url]);
     }
