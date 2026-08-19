@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { LayoutGrid, LayoutTemplate, Search, Shield, Users, UserCheck, Download, Settings2, BarChart2, FileText, Tv2, Bell } from 'lucide-react';
+import { LayoutGrid, LayoutTemplate, Search, Shield, Users, UserCheck, Download, Settings2, BarChart2, FileText, Tv2, Bell, Code } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -28,6 +28,7 @@ function getNavItems(role: UserRole): NavItem[] {
                 { title: 'Growever API Settings', href: '/admin/growever-settings', icon: Settings2 },
                 { title: 'Meta Pixel Settings', href: '/admin/meta-pixel', icon: Tv2 },
                 { title: 'Popup Notice', href: '/admin/popup-notice', icon: Bell },
+                { title: 'API Popup Settings', href: '/admin/api-popup-settings', icon: Code },
                 { title: 'ORC Page Editor', href: '/admin/orc-page-editor', icon: FileText },
                 { title: 'Order Ratio Checker', href: '/order-ratio-checker', icon: BarChart2 },
             ];

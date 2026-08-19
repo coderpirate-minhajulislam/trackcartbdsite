@@ -69,6 +69,8 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::post('meta-pixel', [MetaPixelController::class, 'update'])->name('meta-pixel.update');
     Route::get('popup-notice', [PopupNoticeController::class, 'index'])->name('popup-notice.index');
     Route::post('popup-notice', [PopupNoticeController::class, 'update'])->name('popup-notice.update');
+    Route::get('api-popup-settings', [\App\Http\Controllers\Admin\ApiPopupController::class, 'index'])->name('api-popup.index');
+    Route::post('api-popup-settings', [\App\Http\Controllers\Admin\ApiPopupController::class, 'update'])->name('api-popup.update');
 });
 
 // Manager routes

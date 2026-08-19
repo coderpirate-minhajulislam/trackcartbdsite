@@ -33,6 +33,13 @@ class HomeController extends Controller
             ->toArray();
         $popup = array_merge($popupDefaults, $popupSaved);
 
+        // API popup settings
+        $apiPopupSaved = PageContent::where('section', 'api_popup')
+            ->get()
+            ->mapWithKeys(fn ($item) => [$item->key => $item->value])
+            ->toArray();
+        $apiPopup = ['enabled' => $apiPopupSaved['enabled'] ?? '1'];
+
         return Inertia::render('welcome', [
             'canRegister' => Features::enabled(Features::registration()),
             'content'     => PageContent::allFlat(),
@@ -42,8 +49,9 @@ class HomeController extends Controller
                 'original_name' => $downloadFile->original_name,
                 'size' => $downloadFile->size,
             ] : null,
-            'seo'   => $seoRaw,
-            'popup' => $popup,
+            'seo'    => $seoRaw,
+            'popup'  => $popup,
+            'apiPopup' => $apiPopup,
         ]);
     }
 }
